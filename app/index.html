@@ -16,16 +16,15 @@
     --line:rgba(255,255,255,.14); --line-2:rgba(255,255,255,.26);
     --text:#f1f5fd; --muted:#8b9bb8; --faint:#5f7194;
     --sky:#5eb1ff; --green:#18ec75; --red:#ff5a6a; --amber:#f5a623;
-    --grad:linear-gradient(120deg,#2f6ef4,#0ea5e9 55%,#22d3ee);
+    --grad:linear-gradient(120deg,#2b5cb8,#2f7fb8 60%,#3a93b8);
   }
   *{box-sizing:border-box}
   body{margin:0;color:var(--text);
     background:
-      radial-gradient(720px 520px at 12% -6%,rgba(56,189,248,.5),transparent 62%),
-      radial-gradient(760px 560px at 88% 4%,rgba(139,92,246,.52),transparent 64%),
-      radial-gradient(680px 620px at 55% 108%,rgba(16,185,160,.4),transparent 64%),
-      radial-gradient(520px 420px at 96% 78%,rgba(244,114,182,.3),transparent 62%),
-      linear-gradient(160deg,#0b1030,#0a0e27 55%,#071426);
+      radial-gradient(760px 520px at 14% -8%,rgba(71,105,168,.28),transparent 64%),
+      radial-gradient(720px 560px at 92% 6%,rgba(52,74,120,.24),transparent 66%),
+      radial-gradient(680px 620px at 55% 112%,rgba(38,58,96,.22),transparent 66%),
+      linear-gradient(165deg,#0a0f22,#080d1c 55%,#060b18);
     background-attachment:fixed;
     font-family:"IBM Plex Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
     -webkit-font-smoothing:antialiased;font-size:15px}
@@ -36,13 +35,13 @@
   .display{font-family:"Space Grotesk",sans-serif}
 
   /* App header */
-  header{position:sticky;top:0;z-index:30;background:rgba(13,17,44,.5);
+  header{position:sticky;top:0;z-index:30;background:rgba(10,15,34,.55);
     backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid var(--line)}
   .bar{display:flex;align-items:center;gap:28px;height:57px}
   .brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",sans-serif;
     font-weight:700;font-size:18px;letter-spacing:-.02em}
   .tile{width:32px;height:32px;border-radius:10px;background:var(--grad);display:grid;place-items:center;
-    color:#fff;box-shadow:0 6px 20px rgba(47,110,244,.45)}
+    color:#fff;box-shadow:0 6px 18px rgba(43,92,184,.35)}
   .tile svg{width:17px;height:17px}
   .bar nav{display:flex;gap:22px}
   .bar nav a{color:var(--muted);font-size:14px;font-weight:550}
@@ -55,14 +54,14 @@
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;
     padding:10px 18px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;
     border:1px solid transparent;transition:.18s;white-space:nowrap}
-  .btn-grad{background:var(--grad);color:#fff;box-shadow:0 8px 26px rgba(47,110,244,.4)}
+  .btn-grad{background:var(--grad);color:#fff;box-shadow:0 8px 24px rgba(43,92,184,.32)}
   .btn-grad:hover{filter:brightness(1.1)}
   .btn-ghost{background:transparent;border-color:var(--line-2);color:var(--text)}
   .btn-ghost:hover{background:var(--raised)}
   @media(max-width:900px){.bar nav,.search{display:none}.bar{gap:14px}}
 
   /* Filter bar */
-  .filters{position:sticky;top:57px;z-index:20;background:rgba(13,17,44,.42);
+  .filters{position:sticky;top:57px;z-index:20;background:rgba(10,15,34,.45);
     backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid var(--line)}
   .filters .wrap{display:flex;align-items:center;gap:8px;padding-top:12px;padding-bottom:12px;
     overflow-x:auto;scrollbar-width:none}
