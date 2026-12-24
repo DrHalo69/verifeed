@@ -33,6 +33,6 @@ giving Exa visible, real-world usage in AI news verification.
 
 ## Before submitting
 
-- [ ] Publish this repo publicly on GitHub (MIT license already included)
-- [ ] Add the live demo link and the onchain anchor example to the README
+- [x] Publish this repo publicly on GitHub: https://github.com/DrHalo69/verifeed (MIT)
+- [x] Add the onchain anchor example to the README (Stellar testnet tx 19e7089e685a44b933b249293fe27ad2b9d3e5798f8526c6c3d19603a3672d8f)
 - [ ] Fill in maintainer name/role on the application form

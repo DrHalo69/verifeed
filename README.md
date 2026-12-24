@@ -24,7 +24,8 @@ matches the anchor. The research cannot be quietly rewritten after the fact.
 | `src/cli.js` | CLI: claim in, research bundle + anchor hash out |
 | `app/index.html` | Standalone demo UI that builds a bundle in the browser |
 | `scripts/compile.mjs` | Compile the contract with solc, write the artifact |
-| `scripts/anchor-solana-devnet.mjs` | Anchor a hash on Solana devnet (free, reproducible) |
+| `scripts/anchor-stellar-testnet.mjs` | Anchor a hash on Stellar testnet via Friendbot (free, reproducible) |
+| `scripts/anchor-solana-devnet.mjs` | Anchor a hash on Solana devnet |
 | `scripts/deploy-base.mjs` | Deploy the registry to Base Sepolia / Base |
 | `test/` | Unit tests for hashing and tamper detection |
 
@@ -42,11 +43,24 @@ npm run verify -- --mock --verdict supported 'Exa is giving $1.2M to open-source
 EXA_API_KEY=... npm run verify -- --verdict supported --out bundle.json "your claim here"
 
 # Anchor the printed hash on a public testnet, free
-node scripts/anchor-solana-devnet.mjs <bundleHash>
+node scripts/anchor-stellar-testnet.mjs <bundleHash>
 
 # Demo UI
 npm run demo   # http://localhost:4173
 ```
+
+## Live proof
+
+The first VeriFeed bundle — the claim that Exa is giving $1.2M to open-source
+builders, checked against exa.ai/oss — is anchored on Stellar testnet:
+
+- Bundle: [`examples/sample-bundle.json`](examples/sample-bundle.json)
+- Bundle hash: `0x283fa1e53e5839b508879b87da5d0bb9a2776cabca19f409a3e02d5ad628f6a2`
+- Anchor transaction: [19e7089e…672d8f](https://stellar.expert/explorer/testnet/tx/19e7089e685a44b933b249293fe27ad2b9d3e5798f8526c6c3d19603a3672d8f)
+  (the transaction memo hash is exactly the bundle hash)
+
+Re-hash the bundle and compare it with the memo: they match, and neither can
+be edited after the fact.
 
 ## Deploying the registry (Base)
 

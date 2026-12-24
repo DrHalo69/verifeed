@@ -3,3 +3,4 @@ node_modules/
 .devnet-keypair.json
 artifacts/
 *.log
+.*-keypair.json
