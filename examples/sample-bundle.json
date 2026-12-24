@@ -1,0 +1,19 @@
+{
+  "bundle": {
+    "schema": "verifeed.bundle/v1",
+    "claim": "Exa is giving $1.2M to open-source builders: $200k cash and $1M in Exa credits",
+    "verdict": "supported",
+    "checkedAt": "2026-12-24T12:41:24.565Z",
+    "sources": [
+      {
+        "title": "Exa for Open Source",
+        "url": "https://exa.ai/oss",
+        "publishedDate": null,
+        "highlights": [
+          "Selected projects can receive up to $1,000 cash per project per month and up to $10,000 in Exa API credits per project per month."
+        ]
+      }
+    ]
+  },
+  "bundleHash": "0x283fa1e53e5839b508879b87da5d0bb9a2776cabca19f409a3e02d5ad628f6a2"
+}
