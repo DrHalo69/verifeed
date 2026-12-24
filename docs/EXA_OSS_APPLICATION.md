@@ -22,7 +22,7 @@ tip the researcher.
 Every verification is an Exa Search call, and the roadmap adds Exa deep
 search for cited verdict reasoning. Credits directly fund the core loop:
 more claims checked, fresher sources, deeper research per claim. The public
-demo and the @AIfuturewatch research feed would run on the same integration,
+demo and public API would run on the same integration,
 giving Exa visible, real-world usage in AI news verification.
 
 ## How cash would be used

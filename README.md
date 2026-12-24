@@ -83,7 +83,7 @@ holds up — and dispute work that doesn't.
 
 - [ ] Exa deep-search verdicts with cited reasoning in the bundle
 - [ ] IPFS/Arweave pinning for bundles, CID stored alongside the hash
-- [ ] X integration: auto-anchor every @AIfuturewatch research post
+- [ ] Social integration: verify claims directly from posts and video descriptions
 - [ ] Reputation score from attestation history
 - [ ] Base mainnet deployment
 
