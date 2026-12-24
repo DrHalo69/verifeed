@@ -14,8 +14,7 @@
     --bg:#060b19; --panel:#0b1326; --raised:#101b33; --hover:#131e36; --inset:#070f22;
     --line:#1c2a47; --line-2:#26365c;
     --text:#f1f5fd; --muted:#8b9bb8; --faint:#5f7194;
-    --blue:#2f6ef4; --sky:#5eb1ff; --cyan:#22d3ee;
-    --green:#18ec75; --green-dim:#0e3e36; --red:#ff5a6a; --red-dim:#40192d; --amber:#f5a623;
+    --sky:#5eb1ff; --green:#18ec75; --red:#ff5a6a; --amber:#f5a623;
     --grad:linear-gradient(120deg,#2f6ef4,#0ea5e9 55%,#22d3ee);
   }
   *{box-sizing:border-box}
@@ -23,163 +22,154 @@
     font-family:"IBM Plex Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
     -webkit-font-smoothing:antialiased;font-size:15px}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-  .micro{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--faint)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  .micro{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;
+    letter-spacing:.13em;text-transform:uppercase;color:var(--faint)}
+  .display{font-family:"Space Grotesk",sans-serif}
 
-  /* Header */
-  header{position:sticky;top:0;z-index:30;background:rgba(6,11,25,.88);
+  /* App header */
+  header{position:sticky;top:0;z-index:30;background:rgba(6,11,25,.92);
     backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-  .bar{display:flex;align-items:center;gap:30px;height:57px}
-  .brand{font-family:"Space Grotesk",sans-serif;display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.02em}
+  .bar{display:flex;align-items:center;gap:28px;height:57px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",sans-serif;
+    font-weight:700;font-size:18px;letter-spacing:-.02em}
   .tile{width:32px;height:32px;border-radius:5px;background:var(--grad);display:grid;place-items:center;
     color:#fff;box-shadow:0 6px 20px rgba(47,110,244,.45)}
   .tile svg{width:17px;height:17px}
   .bar nav{display:flex;gap:22px}
-  .bar nav a{color:var(--muted);font-size:14px;font-weight:550;display:flex;gap:7px;align-items:center}
+  .bar nav a{color:var(--muted);font-size:14px;font-weight:550}
   .bar nav a:hover,.bar nav a.on{color:var(--text)}
-  .bar nav svg{width:15px;height:15px;opacity:.8}
   .spacer{flex:1}
   .search{background:var(--inset);border:1px solid var(--line);border-radius:5px;color:var(--text);
-    padding:8px 13px;font:inherit;font-size:13.5px;width:210px;outline:none}
+    padding:8px 13px;font:inherit;font-size:13.5px;width:200px;outline:none}
   .search:focus{border-color:var(--line-2)}
   .search::placeholder{color:var(--faint)}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:5px;
-    padding:10px 18px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;border:1px solid transparent;transition:.18s}
+    padding:10px 18px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;
+    border:1px solid transparent;transition:.18s;white-space:nowrap}
   .btn-grad{background:var(--grad);color:#fff;box-shadow:0 8px 26px rgba(47,110,244,.4)}
   .btn-grad:hover{filter:brightness(1.1)}
   .btn-ghost{background:transparent;border-color:var(--line-2);color:var(--text)}
   .btn-ghost:hover{background:var(--raised)}
-  @media(max-width:900px){.bar nav,.search{display:none}}
+  @media(max-width:900px){.bar nav,.search{display:none}.bar{gap:14px}}
 
-  /* Hero */
-  .hero{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:48px;
-    padding:64px 0 44px;align-items:center}
-  .hero::before{content:"";position:absolute;inset:-40px -10% auto;height:460px;z-index:-1;
-    background:radial-gradient(640px 340px at 26% 30%,rgba(37,84,199,.34),transparent 68%)}
-  @media(max-width:920px){.hero{grid-template-columns:1fr;padding-top:44px}}
-  h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(42px,5.4vw,58px);font-weight:800;line-height:1.05;letter-spacing:-.032em;margin:0 0 18px}
-  h1 .grad{background:linear-gradient(92deg,#4da3ff,#22d3ee);
-    -webkit-background-clip:text;background-clip:text;color:transparent}
-  .lede{color:var(--muted);font-size:17px;line-height:1.62;margin:0 0 28px;max-width:52ch}
-  .cta{display:flex;gap:12px;flex-wrap:wrap}
-  .cta .btn{padding:13px 24px;font-size:15px;border-radius:5px}
-  .trust{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13.5px;margin-top:20px}
-  .trust svg{width:15px;height:15px;color:var(--green)}
+  /* Filter bar */
+  .filters{position:sticky;top:57px;z-index:20;background:rgba(6,11,25,.92);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .filters .wrap{display:flex;align-items:center;gap:8px;padding-top:12px;padding-bottom:12px;
+    overflow-x:auto;scrollbar-width:none}
+  .filters .wrap::-webkit-scrollbar{display:none}
+  .chip{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);
+    border-radius:4px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .chip:hover{color:var(--text);border-color:var(--line-2)}
+  .chip.on{background:#e8eefb;color:#0a1226;border-color:#e8eefb}
+  .chip .n{font-family:"IBM Plex Mono",monospace;font-size:11px;opacity:.65;margin-left:5px}
+  .sort{margin-left:auto;flex:none;color:var(--muted);font-size:13px;font-weight:600}
 
-  /* Panels & cards */
-  .panel{background:var(--panel);border:1px solid var(--line);border-radius:6px}
-  .panel-head{display:flex;align-items:center;justify-content:space-between;
-    padding:15px 18px;border-bottom:1px solid var(--line)}
-  .live{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.13em}
+  /* App grid: feed left, action rail right */
+  .app{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;
+    padding:24px 0 56px;align-items:start}
+  @media(max-width:960px){.app{grid-template-columns:1fr}}
+  .rail{position:sticky;top:128px;display:grid;gap:18px}
+  @media(max-width:960px){.rail{position:static;order:-1}}
+
+  .head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:2px 0 16px}
+  .head h1{font-family:"Space Grotesk",sans-serif;font-size:24px;font-weight:700;
+    letter-spacing:-.025em;margin:0}
+  .head p{color:var(--muted);font-size:13.5px;margin:0;text-align:right}
+  .live{display:inline-flex;align-items:center;gap:8px}
   .dot{width:8px;height:8px;border-radius:50%;background:var(--green);
     box-shadow:0 0 10px var(--green);animation:pulse 2s infinite}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-  .pill{display:inline-flex;align-items:center;gap:6px;border-radius:4px;padding:4px 11px;
-    font-size:11px;font-weight:700;letter-spacing:.04em;background:var(--raised);color:var(--muted)}
+
+  /* Check cards */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:680px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;
+    padding:17px;transition:.18s;display:flex;flex-direction:column}
+  .card:hover{border-color:#2c4a8a;background:var(--hover)}
+  .card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+  .pill{display:inline-flex;align-items:center;border-radius:4px;padding:4px 10px;
+    font-size:11px;font-weight:700;background:var(--raised);color:var(--muted)}
   .pill.green{background:rgba(24,236,117,.13);color:var(--green)}
-  .pill.red{background:rgba(255,90,106,.13);color:var(--red)}
-  .pill.amber{background:rgba(245,166,35,.14);color:var(--amber)}
-
-  .record-row{padding:16px 18px;border-bottom:1px solid var(--line)}
-  .record-row:last-of-type{border-bottom:0}
-  .row-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
-  .q{font-family:"Space Grotesk",sans-serif;font-size:15.5px;font-weight:650;line-height:1.42;letter-spacing:-.01em}
-  .pct{font-family:"Space Grotesk",sans-serif;font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1;text-align:right}
-  .pct small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--faint);margin-top:4px}
-  .pct.green{color:var(--green)} .pct.red{color:var(--red)} .pct.amber{color:var(--amber)}
-  .bar-track{height:6px;border-radius:2px;background:#1a2745;margin:13px 0 12px;overflow:hidden}
-  .bar-fill{height:100%;border-radius:2px;background:var(--green)}
-  .bar-fill.red{background:var(--red)} .bar-fill.amber{background:var(--amber)} .bar-fill.slate{background:var(--faint)}
-  .meta{display:flex;justify-content:space-between;color:var(--faint);font-size:12.5px}
+  .when{color:var(--faint);font-size:12px}
+  .card h2{font-family:"Space Grotesk",sans-serif;font-size:16.5px;font-weight:600;
+    line-height:1.42;letter-spacing:-.01em;margin:0 0 14px}
+  .score{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+  .score .big{font-family:"Space Grotesk",sans-serif;font-size:26px;font-weight:700;letter-spacing:-.02em}
+  .score .big.green{color:var(--green)} .score .big.sky{color:var(--sky)}
+  .score .cap{color:var(--faint);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+  .track{height:6px;border-radius:2px;background:#1a2745;overflow:hidden}
+  .fill{height:100%;border-radius:2px;background:var(--green)}
+  .fill.sky{background:var(--sky)} .fill.slate{background:var(--faint)}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
+  .pair span{height:40px;border-radius:5px;display:flex;align-items:center;justify-content:center;
+    font-size:14px;font-weight:700}
+  .pair .y{background:rgba(24,236,117,.12);color:var(--green);border:1px solid rgba(24,236,117,.28)}
+  .pair .n{background:rgba(255,90,106,.1);color:var(--red);border:1px solid rgba(255,90,106,.26)}
+  .pair .y.solid{background:var(--green);color:#04150b;box-shadow:0 0 20px rgba(24,236,117,.3)}
+  .pair .b{background:rgba(94,177,255,.1);color:var(--sky);border:1px solid rgba(94,177,255,.3)}
+  .meta{display:flex;justify-content:space-between;gap:12px;color:var(--faint);
+    font-size:12.5px;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
   .meta b{color:var(--muted);font-weight:600}
-  .panel-foot{padding:14px 18px;border-top:1px solid var(--line);font-size:13.5px;font-weight:650;color:var(--sky)}
-  .panel-foot a:hover{text-decoration:underline}
+  .meta a{color:var(--sky)} .meta a:hover{text-decoration:underline}
 
-  /* Stat strip */
-  .strip{display:grid;grid-template-columns:repeat(4,1fr);margin:6px 0 46px;overflow:hidden;
-    background:linear-gradient(120deg,#0b1326,#0d1830 55%,#0b1326)}
-  @media(max-width:820px){.strip{grid-template-columns:repeat(2,1fr)}}
-  .cell{padding:19px 20px}
-  .cell + .cell{border-left:1px solid var(--line)}
-  @media(max-width:820px){.cell:nth-child(3){border-left:0}.cell{border-top:1px solid var(--line)}.cell:nth-child(-n+2){border-top:0}}
-  .cell .v{font-family:"Space Grotesk",sans-serif;font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:5px}
-  .cell .v.green{color:var(--green)}
+  /* Evidence panel under feed */
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:6px}
+  .evidence{margin-top:18px;padding:20px}
+  .evidence h2{font-family:"Space Grotesk",sans-serif;font-size:18px;margin:8px 0 4px;letter-spacing:-.015em}
+  .evidence .sub{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 0 16px}
+  .dl{border-top:1px solid var(--line)}
+  .dl div{display:flex;justify-content:space-between;gap:18px;padding:11px 0;
+    border-bottom:1px solid var(--line);font-size:13.5px}
+  .dl dt{color:var(--muted)}
+  .dl dd{margin:0;font-weight:700;text-align:right;word-break:break-all}
+  .dl dd.mono{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:500;color:var(--sky)}
+  .dl a{color:var(--sky)} .dl a:hover{text-decoration:underline}
 
-  /* Workbench */
-  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin:0 0 18px}
-  .section-head h2{font-family:"Space Grotesk",sans-serif;font-size:23px;font-weight:800;letter-spacing:-.025em;margin:0}
-  .section-head p{color:var(--muted);font-size:13.5px;margin:0}
-  .bench{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;align-items:start;margin-bottom:52px}
-  @media(max-width:920px){.bench{grid-template-columns:1fr}}
-  .pad{padding:22px}
-  label{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.13em;
-    text-transform:uppercase;color:var(--faint);margin:22px 0 9px}
-  label:first-of-type{margin-top:0}
+  /* Rail: composer */
+  .composer{padding:20px}
+  .composer h2{font-family:"Space Grotesk",sans-serif;font-size:19px;margin:8px 0 6px;letter-spacing:-.02em}
+  .composer .sub{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0}
+  label{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;
+    letter-spacing:.13em;text-transform:uppercase;color:var(--faint);margin:20px 0 9px}
   textarea{width:100%;background:var(--inset);border:1px solid var(--line);border-radius:5px;
-    color:var(--text);padding:13px 15px;font:inherit;font-size:15px;line-height:1.55;outline:none;resize:vertical}
+    color:var(--text);padding:12px 14px;font:inherit;font-size:14.5px;line-height:1.55;
+    outline:none;resize:vertical}
   textarea:focus{border-color:var(--line-2)}
-  .verdicts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .verdicts button{height:46px;border-radius:5px;font:inherit;font-size:14.5px;font-weight:750;cursor:pointer;transition:.16s}
+  .verdicts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .verdicts button{height:44px;border-radius:5px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:.16s}
   .v-supported{background:rgba(24,236,117,.1);border:1px solid rgba(24,236,117,.35);color:var(--green)}
   .v-refuted{background:rgba(255,90,106,.09);border:1px solid rgba(255,90,106,.32);color:var(--red)}
   .v-mixed{background:rgba(245,166,35,.09);border:1px solid rgba(245,166,35,.32);color:var(--amber)}
   .v-unverified{background:var(--raised);border:1px solid var(--line-2);color:var(--muted)}
-  .verdicts button[aria-pressed="true"].v-supported{background:var(--green);color:#04150b;
-    box-shadow:0 0 26px rgba(24,236,117,.38)}
-  .verdicts button[aria-pressed="true"].v-refuted{background:var(--red);color:#1c0508;
-    box-shadow:0 0 26px rgba(255,90,106,.35)}
-  .verdicts button[aria-pressed="true"].v-mixed{background:var(--amber);color:#1c1200;
-    box-shadow:0 0 26px rgba(245,166,35,.32)}
+  .verdicts button[aria-pressed="true"].v-supported{background:var(--green);color:#04150b;box-shadow:0 0 24px rgba(24,236,117,.38)}
+  .verdicts button[aria-pressed="true"].v-refuted{background:var(--red);color:#1c0508;box-shadow:0 0 24px rgba(255,90,106,.35)}
+  .verdicts button[aria-pressed="true"].v-mixed{background:var(--amber);color:#1c1200;box-shadow:0 0 24px rgba(245,166,35,.32)}
   .verdicts button[aria-pressed="true"].v-unverified{background:#e8eefb;color:#0a1226}
-  .submit{width:100%;margin-top:24px;padding:14px;font-size:15px}
-  .note{color:var(--faint);font-size:12.5px;line-height:1.65;margin:14px 0 0}
-  #result{display:none;margin-top:22px;border-top:1px solid var(--line);padding-top:20px}
+  .submit{width:100%;margin-top:20px;padding:14px;font-size:15px}
+  .note{color:var(--faint);font-size:12.5px;line-height:1.65;margin:13px 0 0}
+  #result{display:none;margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
   #result.show{display:block}
-  .hash-line{display:flex;gap:10px;align-items:flex-start}
+  .hash-line{display:flex;gap:9px;align-items:flex-start}
   .hash-line code{flex:1;background:var(--inset);border:1px solid var(--line);border-radius:5px;
-    padding:12px 14px;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:12.5px;
+    padding:11px 13px;font-family:"IBM Plex Mono",monospace;font-size:12px;
     line-height:1.65;word-break:break-all;color:var(--sky)}
-  .copy{flex:none}
-  pre{background:var(--inset);border:1px solid var(--line);border-radius:5px;padding:15px;
-    overflow:auto;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.7;
-    color:#b9c8e2;white-space:pre-wrap;word-break:break-word;max-height:300px;margin:0}
+  pre{background:var(--inset);border:1px solid var(--line);border-radius:5px;padding:14px;
+    overflow:auto;font-family:"IBM Plex Mono",monospace;font-size:11px;line-height:1.7;
+    color:#b9c8e2;white-space:pre-wrap;word-break:break-word;max-height:280px;margin:0}
 
-  /* Record detail */
-  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
-  .tile-big{border-radius:6px;padding:18px}
-  .tile-big.yes{background:linear-gradient(150deg,#0e3e36,#0b2a2e);border:1px solid rgba(24,236,117,.4)}
-  .tile-big.no{background:linear-gradient(150deg,#40192d,#2a1428);border:1px solid rgba(255,90,106,.32);opacity:.75}
-  .tile-big .micro{color:inherit;opacity:.85}
-  .tile-big.yes{color:var(--green)} .tile-big.no{color:var(--red)}
-  .tile-big .big{font-family:"Space Grotesk",sans-serif;font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--text)}
-  .tile-big .big span{font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0}
-  .tile-big .per{font-size:13px;color:var(--muted);margin-top:3px}
-  .dl{border-top:1px solid var(--line)}
-  .dl div{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
-  .dl dt{color:var(--muted)}
-  .dl dd{margin:0;font-weight:700;text-align:right;word-break:break-all}
-  .dl dd.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:11.5px;font-weight:500;color:var(--sky)}
-  .dl a{color:var(--sky)}
-  .dl a:hover{text-decoration:underline}
+  /* Rail: stats */
+  .stats{display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+  .cell{padding:16px 18px}
+  .cell:nth-child(odd){border-right:1px solid var(--line)}
+  .cell:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .cell .v{font-family:"Space Grotesk",sans-serif;font-size:21px;font-weight:700;
+    letter-spacing:-.02em;margin-top:5px}
+  .cell .v.green{color:var(--green)}
 
-  /* Cards */
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:56px}
-  @media(max-width:920px){.cards{grid-template-columns:1fr}}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px;transition:.18s}
-  .card:hover{border-color:#2c4a8a;background:var(--hover)}
-  .card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-  .card .ends{color:var(--amber);font-size:12px;font-weight:700}
-  .card h3{font-family:"Space Grotesk",sans-serif;font-size:16px;font-weight:650;line-height:1.45;letter-spacing:-.01em;margin:0 0 16px;min-height:46px}
-  .pair{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
-  .pair span{height:40px;border-radius:5px;display:flex;align-items:center;justify-content:center;
-    font-size:14px;font-weight:750}
-  .pair .y{background:rgba(24,236,117,.12);color:var(--green);border:1px solid rgba(24,236,117,.28)}
-  .pair .n{background:rgba(255,90,106,.1);color:var(--red);border:1px solid rgba(255,90,106,.26)}
-  .pair .y.solid{background:var(--green);color:#04150b;box-shadow:0 0 20px rgba(24,236,117,.3)}
-  .card .meta{margin-top:14px}
-
-  footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--faint);font-size:12.5px}
-  .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+  footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--faint);font-size:12.5px}
+  .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
   footer a{color:var(--muted)} footer a:hover{color:var(--sky)}
 </style>
 </head>
@@ -188,9 +178,9 @@
   <div class="wrap bar">
     <a class="brand" href="#"><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>VeriFeed</a>
     <nav>
-      <a href="#records" class="on">Checks</a>
-      <a href="#check">Check a claim</a>
-      <a href="#method">Method</a>
+      <a href="#checks" class="on">Checks</a>
+      <a href="#new">New check</a>
+      <a href="#evidence">Evidence</a>
       <a href="https://github.com/DrHalo69/verifeed" target="_blank" rel="noreferrer">Source</a>
     </nav>
     <span class="spacer"></span>
@@ -199,145 +189,122 @@
   </div>
 </header>
 
-<main class="wrap">
-  <section class="hero">
-    <div>
-      <h1>Is that AI claim<br /><span class="grad">actually true?</span></h1>
-      <p class="lede">Paste a claim. VeriFeed finds the original source, checks the claim against
-      it, and saves the result onchain — so nobody can change the answer later.</p>
-      <div class="cta">
-        <a class="btn btn-grad" href="#check">Check a claim</a>
-        <a class="btn btn-ghost" href="#records">See past checks</a>
-      </div>
-      <p class="trust">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
-        Free and open source. The first check is already saved onchain.
-      </p>
-    </div>
-
-    <div class="panel" aria-label="Latest checks">
-      <div class="panel-head">
-        <span class="live"><span class="dot"></span> LATEST CHECKS</span>
-        <span class="pill green">Saved onchain</span>
-      </div>
-      <div class="record-row">
-        <div class="row-top">
-          <span class="q">Exa is giving $1.2M to open-source builders</span>
-          <span class="pct green">✓<small>SUPPORTED</small></span>
-        </div>
-        <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
-        <div class="meta"><span>Source <b>exa.ai/oss</b></span><span>Ledger <b>6,418,792</b></span></div>
-      </div>
-      <div class="record-row">
-        <div class="row-top">
-          <span class="q">Saved proof matches the original check</span>
-          <span class="pct green">100%<small>MATCHES</small></span>
-        </div>
-        <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
-        <div class="meta"><span>Hash <b>0x283f…f6a2</b></span><span>Network <b>Stellar testnet</b></span></div>
-      </div>
-      <div class="panel-foot">
-        <a href="https://stellar.expert/explorer/testnet/tx/19e7089e685a44b933b249293fe27ad2b9d3e5798f8526c6c3d19603a3672d8f" target="_blank" rel="noreferrer">See it on the explorer</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="panel strip" aria-label="Registry statistics">
-    <div class="cell"><span class="micro">Checks saved</span><div class="v">1</div></div>
-    <div class="cell"><span class="micro">Proof match</span><div class="v green">Matches</div></div>
-    <div class="cell"><span class="micro">Registry</span><div class="v">Base</div></div>
-    <div class="cell"><span class="micro">Search</span><div class="v">Exa</div></div>
-  </section>
-
-  <div class="section-head" id="check">
-    <h2>Check a claim</h2>
-    <p>We search with Exa and save the proof hash onchain</p>
+<div class="filters">
+  <div class="wrap" role="group" aria-label="Filter checks">
+    <button class="chip on" type="button">All<span class="n">1</span></button>
+    <button class="chip" type="button">Supported<span class="n">1</span></button>
+    <button class="chip" type="button">Refuted<span class="n">0</span></button>
+    <button class="chip" type="button">Mixed<span class="n">0</span></button>
+    <button class="chip" type="button">Saved onchain<span class="n">1</span></button>
+    <span class="sort">Newest first</span>
   </div>
-  <section class="bench">
-    <div class="panel pad">
+</div>
+
+<main class="wrap app">
+  <section id="checks">
+    <div class="head">
+      <h1><span class="live"><span class="dot"></span></span>&nbsp; Latest checks</h1>
+      <p>AI claims checked against<br />the original source</p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <div class="top"><span class="pill">Open source</span><span class="when">24 Dec 2026</span></div>
+        <h2>Exa is giving $1.2M to open-source builders</h2>
+        <div class="score"><span class="big green">Supported</span><span class="cap">Verdict</span></div>
+        <div class="track"><div class="fill" style="width:100%"></div></div>
+        <div class="pair"><span class="y solid">Supported</span><span class="n">Refuted</span></div>
+        <div class="meta"><span>Source <b>exa.ai/oss</b></span><span>Saved <b>onchain</b></span></div>
+      </article>
+
+      <article class="card">
+        <div class="top"><span class="pill green">Proof</span><span class="when">Ledger 6,418,792</span></div>
+        <h2>Saved proof matches the original check, word for word</h2>
+        <div class="score"><span class="big green">100%</span><span class="cap">Match</span></div>
+        <div class="track"><div class="fill" style="width:100%"></div></div>
+        <div class="pair"><span class="y solid">Matches</span><span class="n">Changed</span></div>
+        <div class="meta"><span>Hash <b>0x283f…f6a2</b></span>
+          <a href="https://stellar.expert/explorer/testnet/tx/19e7089e685a44b933b249293fe27ad2b9d3e5798f8526c6c3d19603a3672d8f" target="_blank" rel="noreferrer">Explorer</a></div>
+      </article>
+
+      <article class="card">
+        <div class="top"><span class="pill">How it works</span><span class="when">3 steps</span></div>
+        <h2>Find the source. Check the claim. Save the proof.</h2>
+        <div class="score"><span class="big sky">Exa</span><span class="cap">Search</span></div>
+        <div class="track"><div class="fill sky" style="width:66%"></div></div>
+        <div class="pair"><span class="y">Check it</span><span class="b">Save onchain</span></div>
+        <div class="meta"><span>Registry <b>Base</b></span><span><b>MIT</b> open source</span></div>
+      </article>
+
+      <article class="card">
+        <div class="top"><span class="pill">Next check</span><span class="when">Open</span></div>
+        <h2>Your claim goes here</h2>
+        <div class="score"><span class="big">—</span><span class="cap">No verdict yet</span></div>
+        <div class="track"><div class="fill slate" style="width:0%"></div></div>
+        <div class="pair"><span class="y">Supported</span><span class="n">Refuted</span></div>
+        <div class="meta"><span>Use the panel</span><span><b>New check</b></span></div>
+      </article>
+    </div>
+
+    <section class="panel evidence" id="evidence">
+      <span class="micro">What we found — check № 1</span>
+      <h2>Exa is giving $1.2M to open-source builders</h2>
+      <p class="sub">The claim checks out. Exa's own page confirms $200k in cash and $1M in
+      credits, up to $1,000 cash and $10,000 in credits per project each month.</p>
+      <dl class="dl">
+        <div><dt>Original source</dt><dd><a href="https://exa.ai/oss" target="_blank" rel="noreferrer">exa.ai/oss</a></dd></div>
+        <div><dt>Verdict</dt><dd style="color:var(--green)">Supported</dd></div>
+        <div><dt>Proof hash</dt><dd class="mono">0x283fa1e5…f6a2</dd></div>
+        <div><dt>Saved at</dt><dd><a href="https://stellar.expert/explorer/testnet/tx/19e7089e685a44b933b249293fe27ad2b9d3e5798f8526c6c3d19603a3672d8f" target="_blank" rel="noreferrer">19e7089e…672d8f</a></dd></div>
+        <div><dt>Network</dt><dd>Stellar testnet</dd></div>
+        <div><dt>Checked</dt><dd>24 Dec 2026</dd></div>
+      </dl>
+    </section>
+  </section>
+
+  <aside class="rail">
+    <section class="panel composer" id="new">
+      <span class="micro">New check</span>
+      <h2>Is that claim true?</h2>
+      <p class="sub">Write the claim, pick what the source says, add your sources.
+      We save the proof so the result cannot be changed later.</p>
+
       <label for="claim">Claim</label>
       <textarea id="claim" rows="2">Exa is giving $1.2M to open-source builders</textarea>
 
-      <label>Verdict</label>
+      <label>What does the source say?</label>
       <div class="verdicts" id="verdict" role="group" aria-label="Verdict">
         <button type="button" class="v-supported" data-value="supported" aria-pressed="true">Supported</button>
         <button type="button" class="v-refuted" data-value="refuted" aria-pressed="false">Refuted</button>
         <button type="button" class="v-mixed" data-value="mixed" aria-pressed="false">Mixed</button>
-        <button type="button" class="v-unverified" data-value="unverified" aria-pressed="false">Unverified</button>
+        <button type="button" class="v-unverified" data-value="unverified" aria-pressed="false">Not sure</button>
       </div>
 
-      <label for="sources">Sources — one URL per line</label>
-      <textarea id="sources" rows="3">https://exa.ai/oss</textarea>
+      <label for="sources">Sources — one link per line</label>
+      <textarea id="sources" rows="2">https://exa.ai/oss</textarea>
 
       <button class="btn btn-grad submit" id="build-btn" type="button">Create proof</button>
-      <p class="note">If anyone edits the claim, the verdict, or a source after this is saved,
-      the proof hash changes and the edit shows. That is the point.</p>
+      <p class="note">Edit the claim, verdict, or a source after saving and the proof hash
+      changes — so any later edit shows.</p>
 
       <div id="result">
         <span class="micro">Proof hash</span>
         <div class="hash-line" style="margin-top:11px">
           <code id="hash"></code>
-          <button class="btn btn-ghost copy" id="copy" type="button">Copy</button>
+          <button class="btn btn-ghost" id="copy" type="button">Copy</button>
         </div>
         <label>Saved data</label>
         <pre id="bundle"></pre>
       </div>
-    </div>
+    </section>
 
-    <aside class="panel pad" aria-label="Check detail">
-      <div class="tiles">
-        <div class="tile-big yes">
-          <span class="micro">Supported</span>
-          <div class="big">Yes <span>verdict</span></div>
-          <div class="per">Source confirms it</div>
-        </div>
-        <div class="tile-big no">
-          <span class="micro">Refuted</span>
-          <div class="big">No <span>verdict</span></div>
-          <div class="per">Source does not say this</div>
-        </div>
-      </div>
-      <span class="micro">What we found</span>
-      <dl class="dl" style="margin-top:12px">
-        <div><dt>Primary source</dt><dd><a href="https://exa.ai/oss" target="_blank" rel="noreferrer">exa.ai/oss</a></dd></div>
-        <div><dt>Cash / credits</dt><dd>$200k / $1M</dd></div>
-        <div><dt>Per project</dt><dd>Up to $1k + $10k/mo</dd></div>
-        <div><dt>Proof hash</dt><dd class="mono">0x283fa1e5…f6a2</dd></div>
-        <div><dt>Saved at</dt><dd><a href="https://stellar.expert/explorer/testnet/tx/19e7089e685a44b933b249293fe27ad2b9d3e5798f8526c6c3d19603a3672d8f" target="_blank" rel="noreferrer">19e7089e…672d8f</a></dd></div>
-        <div><dt>Checked</dt><dd>24 Dec 2026</dd></div>
-      </dl>
-      <p class="note">The full claim, source, and quote behind this result are in the
-      repository, so anyone can re-check our work.</p>
-    </aside>
-  </section>
-
-  <div class="section-head" id="records">
-    <h2>Past checks</h2>
-    <p>Every result, saved with its evidence</p>
-  </div>
-  <section class="cards">
-    <article class="card">
-      <div class="top"><span class="pill">Open source</span><span class="ends">Saved onchain</span></div>
-      <h3>Exa is giving $1.2M to open-source builders</h3>
-      <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
-      <div class="pair"><span class="y solid">Supported</span><span class="n">Refuted</span></div>
-      <div class="meta"><span>Source <b>exa.ai/oss</b></span><span><b>24 Dec 2026</b></span></div>
-    </article>
-    <article class="card">
-      <div class="top"><span class="pill">Integrity</span><span class="ends">Verified</span></div>
-      <h3>Saved proof matches the original check</h3>
-      <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
-      <div class="pair"><span class="y solid">Matches</span><span class="n">Mismatch</span></div>
-      <div class="meta"><span>Ledger <b>6,418,792</b></span><span><b>Stellar testnet</b></span></div>
-    </article>
-    <article class="card" id="method">
-      <div class="top"><span class="pill">Method</span><span class="ends">3 steps</span></div>
-      <h3>Find the source. Check it. Save the proof.</h3>
-      <div class="bar-track"><div class="bar-fill slate" style="width:66%"></div></div>
-      <div class="pair"><span class="y">Exa search</span><span class="n" style="background:rgba(94,177,255,.1);color:var(--sky);border-color:rgba(94,177,255,.3)">Save onchain</span></div>
-      <div class="meta"><span>Registry <b>Base</b></span><span><b>MIT</b></span></div>
-    </article>
-  </section>
+    <section class="panel stats" aria-label="Numbers">
+      <div class="cell"><span class="micro">Checks saved</span><div class="v">1</div></div>
+      <div class="cell"><span class="micro">Proof match</span><div class="v green">100%</div></div>
+      <div class="cell"><span class="micro">Registry</span><div class="v">Base</div></div>
+      <div class="cell"><span class="micro">Search</span><div class="v">Exa</div></div>
+    </section>
+  </aside>
 </main>
 
 <footer>
@@ -358,6 +325,11 @@
       verdict = button.dataset.value;
       document.querySelectorAll("#verdict button").forEach((b) =>
         b.setAttribute("aria-pressed", String(b === button)));
+    });
+  });
+  document.querySelectorAll(".chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", c === chip));
     });
   });
 
