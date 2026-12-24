@@ -4,258 +4,330 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Checks · VeriFeed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&display=swap" rel="stylesheet" />
 <meta name="description" content="Check AI claims against the original source. Results are saved onchain so they cannot be edited later." />
 <style>
   :root{
-    --bg:#fbfbfa; --surface:#fff; --text:#1a1a18; --muted:#6b6b66; --faint:#9a9a94;
-    --border:#e3e3de; --border-2:#cfcfc8;
-    --link:#0b5cad; --green:#18713c; --green-bg:#e6f4ea;
-    --red:#b3261e; --red-bg:#fbeae8; --amber:#8a5a00; --amber-bg:#fdf2dd;
+    color-scheme:dark;
+    --bg:#08090a; --sidebar:#0c0d0e; --panel:#101112; --panel-2:#151617;
+    --hover:rgba(255,255,255,.045); --active:rgba(255,255,255,.07);
+    --border:rgba(255,255,255,.08); --border-2:rgba(255,255,255,.13);
+    --text:#f7f8f8; --text-2:#d0d6e0; --muted:#8a8f98; --faint:#62666d;
+    --accent:#5e6ad2; --accent-hover:#6e7ae0;
+    --green:#4cb782; --red:#eb5757; --amber:#e2b93d;
     --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --shadow:0 0 0 1px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.05);
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-    font-size:14.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
-  a{color:var(--link);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:14px;line-height:1.5;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;letter-spacing:inherit}
+  ::selection{background:rgba(94,106,210,.45)}
 
-  header{background:var(--surface);border-bottom:1px solid var(--border)}
-  .bar{display:flex;align-items:center;gap:26px;height:54px}
-  .brand{display:flex;align-items:center;gap:9px;color:var(--text);font-weight:700;font-size:16px}
-  .brand:hover{text-decoration:none}
-  .mark{width:24px;height:24px;background:var(--text);color:#fff;border-radius:4px;
-    display:grid;place-items:center}
-  .mark svg{width:14px;height:14px}
-  .bar nav{display:flex;gap:20px}
-  .bar nav a{color:var(--muted);font-size:14px}
-  .bar nav a.on{color:var(--text);font-weight:600}
+  .shell{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100vh}
+  @media(max-width:860px){.shell{grid-template-columns:1fr}}
+
+  /* Sidebar */
+  aside{background:var(--sidebar);border-right:1px solid var(--border);
+    padding:14px 12px;display:flex;flex-direction:column;gap:2px;
+    position:sticky;top:0;height:100vh}
+  @media(max-width:860px){
+    aside{position:static;height:auto;flex-direction:row;align-items:center;
+      overflow-x:auto;padding:10px 14px}
+    aside .hide-m{display:none}
+  }
+  .workspace{display:flex;align-items:center;gap:9px;padding:5px 8px 13px;font-weight:600;font-size:14px}
+  .logo{width:22px;height:22px;border-radius:6px;background:var(--accent);color:#fff;
+    display:grid;place-items:center;flex:none}
+  .logo svg{width:13px;height:13px}
+  .workspace .chev{color:var(--faint);font-size:11px;margin-left:auto}
+  .search{display:flex;align-items:center;gap:8px;background:var(--panel);
+    border:1px solid var(--border);border-radius:7px;padding:6px 9px;color:var(--faint);
+    font-size:13px;margin-bottom:12px;cursor:text}
+  .search kbd{margin-left:auto;font-family:inherit;font-size:11px;color:var(--faint);
+    border:1px solid var(--border-2);border-radius:4px;padding:0 5px;line-height:17px}
+  .nav-item{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:6px;
+    color:var(--muted);font-size:13.5px;font-weight:500;white-space:nowrap}
+  .nav-item svg{width:15px;height:15px;flex:none;opacity:.85}
+  .nav-item:hover{background:var(--hover);color:var(--text-2)}
+  .nav-item.on{background:var(--active);color:var(--text)}
+  .nav-item .count{margin-left:auto;color:var(--faint);font-size:12px}
+  .side-label{color:var(--faint);font-size:11.5px;font-weight:600;letter-spacing:.02em;
+    padding:16px 8px 6px}
+  .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .side-foot{margin-top:auto;border-top:1px solid var(--border);padding-top:12px}
+  @media(max-width:860px){.side-foot{margin:0 0 0 auto;border:0;padding:0}}
+  .wallet{width:100%;display:flex;align-items:center;gap:9px;background:none;border:0;
+    color:var(--muted);padding:6px 8px;border-radius:6px;cursor:pointer;font-size:13.5px;font-weight:500;text-align:left}
+  .wallet:hover{background:var(--hover);color:var(--text)}
+  .avatar{width:20px;height:20px;border-radius:50%;background:#3a3f4a;color:#dfe3ea;
+    display:grid;place-items:center;font-size:10px;font-weight:700;flex:none}
+
+  /* Main */
+  main{min-width:0;background:
+    radial-gradient(900px 420px at 50% -180px,rgba(94,106,210,.13),transparent 65%),var(--bg)}
+  .topbar{display:flex;align-items:center;gap:10px;height:49px;padding:0 22px;
+    border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10;
+    background:rgba(8,9,10,.82);backdrop-filter:blur(14px)}
+  .crumb{color:var(--muted);font-size:13.5px;font-weight:500;display:flex;gap:8px;align-items:center}
+  .crumb b{color:var(--text);font-weight:600}
   .spacer{flex:1}
-  .btn{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 14px;
-    border-radius:6px;border:1px solid var(--border-2);background:var(--surface);
-    color:var(--text);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
-  .btn:hover{background:#f3f3f0}
-  .btn-dark{background:var(--text);border-color:var(--text);color:#fff}
-  .btn-dark:hover{background:#333}
-  @media(max-width:760px){.bar nav{display:none}}
+  .btn{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;
+    border-radius:7px;border:1px solid var(--border-2);background:var(--panel-2);
+    color:var(--text-2);font-size:13px;font-weight:550;cursor:pointer;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+  .btn:hover{background:#1b1c1e;color:var(--text)}
+  .btn-primary{background:var(--accent);border-color:transparent;color:#fff}
+  .btn-primary:hover{background:var(--accent-hover);color:#fff}
+  @media(max-width:560px){.topbar .btn:not(.btn-primary){display:none}}
 
-  .page-head{padding:30px 0 0}
-  .page-head h1{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:0}
-  .page-head p{color:var(--muted);margin:5px 0 0;font-size:14px}
-  .tabs{display:flex;gap:22px;border-bottom:1px solid var(--border);margin-top:22px;
-    overflow-x:auto;scrollbar-width:none}
-  .tabs::-webkit-scrollbar{display:none}
-  .tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:9px 1px;
-    font:inherit;font-size:14px;color:var(--muted);cursor:pointer;white-space:nowrap}
-  .tabs button.on{color:var(--text);font-weight:600;border-bottom-color:var(--text)}
-  .tabs .n{color:var(--faint);font-size:12.5px;margin-left:5px}
+  .content{max-width:1060px;margin:0 auto;padding:34px 26px 72px}
+  @media(max-width:640px){.content{padding:24px 16px 56px}}
+  .content h1{font-size:26px;font-weight:650;letter-spacing:-.026em;margin:0}
+  .content .lede{color:var(--muted);font-size:14.5px;margin:7px 0 0;max-width:62ch;line-height:1.65}
 
-  .layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:36px;
-    padding:26px 0 64px;align-items:start}
-  @media(max-width:900px){.layout{grid-template-columns:1fr;gap:30px}}
+  .toolbar{display:flex;align-items:center;gap:8px;margin:26px 0 14px;flex-wrap:wrap}
+  .chip{height:28px;padding:0 11px;border-radius:999px;border:1px solid var(--border);
+    background:transparent;color:var(--muted);font-size:12.5px;font-weight:550;cursor:pointer}
+  .chip:hover{color:var(--text);border-color:var(--border-2)}
+  .chip.on{background:var(--active);color:var(--text);border-color:var(--border-2)}
+  .toolbar .right{margin-left:auto;color:var(--faint);font-size:12.5px}
 
-  /* Check list — rows, not cards */
-  .list{border-top:1px solid var(--border)}
-  .row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;
-    padding:16px 4px;border-bottom:1px solid var(--border);align-items:start}
-  .row:hover{background:#f6f6f3}
-  .status{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;margin-top:2px}
-  .status svg{width:11px;height:11px}
-  .status.ok{background:var(--green);color:#fff}
-  .status.info{background:#e9e9e4;color:var(--muted)}
-  .row h2{font-size:15px;font-weight:600;line-height:1.45;margin:0}
-  .row h2 a{color:var(--text)}
-  .row .meta{color:var(--muted);font-size:13px;margin-top:4px;line-height:1.65}
-  .row .meta .mono{font-family:var(--mono);font-size:12px}
-  .label{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;
-    font-weight:600;white-space:nowrap}
-  .label.green{background:var(--green-bg);color:var(--green)}
-  .label.gray{background:#efefeb;color:var(--muted)}
-  .empty{padding:22px 4px;color:var(--muted);font-size:14px;border-bottom:1px solid var(--border)}
+  .group-label{display:flex;align-items:center;gap:8px;color:var(--muted);
+    font-size:12.5px;font-weight:600;padding:10px 12px;background:rgba(255,255,255,.025);
+    border:1px solid var(--border);border-bottom:0;border-radius:10px 10px 0 0}
+  .group-label .n{color:var(--faint);font-weight:500}
+  .list{border:1px solid var(--border);border-radius:0 0 10px 10px;overflow:hidden;background:var(--panel)}
+  .row{display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer}
+  .row + .row{border-top:1px solid var(--border)}
+  .row:hover{background:var(--hover)}
+  .status{width:17px;height:17px;border-radius:50%;display:grid;place-items:center;flex:none}
+  .status svg{width:10px;height:10px}
+  .status.done{background:var(--green);color:#08130d}
+  .status.open{border:1.6px solid var(--faint);color:transparent}
+  .id{font-family:var(--mono);font-size:12px;color:var(--faint);flex:none}
+  .row .title{font-weight:550;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .meta{color:var(--faint);font-size:12.5px;white-space:nowrap}
+  .label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border-2);
+    border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:550;color:var(--text-2);white-space:nowrap}
+  .label i{width:7px;height:7px;border-radius:50%;display:block}
+  @media(max-width:760px){.row .meta,.id{display:none}.row .title{white-space:normal}}
 
-  .evidence{margin-top:34px}
-  .evidence h2{font-size:16px;font-weight:700;margin:0 0 6px}
-  .evidence p{color:var(--muted);font-size:14px;line-height:1.65;margin:0 0 16px;max-width:62ch}
-  table{width:100%;border-collapse:collapse;font-size:13.5px}
-  th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--border);vertical-align:top}
-  tr:first-child th,tr:first-child td{border-top:1px solid var(--border)}
-  th{font-weight:500;color:var(--muted);width:34%}
-  td{font-weight:550;word-break:break-all}
-  td.mono{font-family:var(--mono);font-size:12px;font-weight:400}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;margin-top:22px;align-items:start}
+  @media(max-width:940px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow)}
+  .card-pad{padding:22px}
+  .card h2{font-size:17px;font-weight:650;letter-spacing:-.02em;margin:0;line-height:1.4}
+  .card .sub{color:var(--muted);font-size:13.5px;line-height:1.68;margin:9px 0 0}
+  .card .sub a{color:#8b96e8}
+  .card .sub a:hover{text-decoration:underline}
 
-  /* New check box */
-  .box{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:20px}
-  .box h2{font-size:16px;font-weight:700;margin:0}
-  .box .sub{color:var(--muted);font-size:13.5px;line-height:1.6;margin:6px 0 0}
-  label{display:block;font-size:13px;font-weight:600;margin:18px 0 6px}
-  textarea{width:100%;border:1px solid var(--border-2);border-radius:6px;background:#fff;
-    padding:9px 11px;font:inherit;font-size:14px;line-height:1.5;color:var(--text);
+  .props{padding:8px 18px 14px}
+  .props h3{font-size:12.5px;font-weight:600;color:var(--muted);margin:14px 0 6px}
+  .prop{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:8px 0;
+    border-bottom:1px solid var(--border);font-size:13px;align-items:center}
+  .prop:last-child{border-bottom:0}
+  .prop dt{color:var(--faint)}
+  .prop dd{margin:0;color:var(--text-2);font-weight:500;word-break:break-all}
+  .prop dd.mono{font-family:var(--mono);font-size:11.5px}
+  .prop a{color:#8b96e8}
+  .prop a:hover{text-decoration:underline}
+
+  label{display:block;font-size:12.5px;font-weight:600;color:var(--text-2);margin:18px 0 7px}
+  textarea{width:100%;background:#0c0d0e;border:1px solid var(--border-2);border-radius:8px;
+    color:var(--text);padding:10px 12px;font:inherit;font-size:13.5px;line-height:1.55;
     outline:none;resize:vertical}
-  textarea:focus{border-color:var(--text);box-shadow:0 0 0 3px rgba(0,0,0,.07)}
+  textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(94,106,210,.25)}
   .verdicts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .verdicts button{height:36px;border-radius:6px;border:1px solid var(--border-2);
-    background:#fff;font:inherit;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer}
+  .verdicts button{height:34px;border-radius:8px;border:1px solid var(--border-2);
+    background:var(--panel-2);color:var(--muted);font-size:13px;font-weight:600;cursor:pointer}
   .verdicts button:hover{color:var(--text)}
-  .verdicts button[aria-pressed="true"]{color:var(--text);border-color:var(--text);
-    box-shadow:inset 0 0 0 1px var(--text)}
-  .verdicts button[aria-pressed="true"].v-supported{color:var(--green);border-color:var(--green);
-    box-shadow:inset 0 0 0 1px var(--green);background:var(--green-bg)}
-  .verdicts button[aria-pressed="true"].v-refuted{color:var(--red);border-color:var(--red);
-    box-shadow:inset 0 0 0 1px var(--red);background:var(--red-bg)}
-  .verdicts button[aria-pressed="true"].v-mixed{color:var(--amber);border-color:var(--amber);
-    box-shadow:inset 0 0 0 1px var(--amber);background:var(--amber-bg)}
-  .submit{width:100%;height:40px;margin-top:20px;font-size:14px}
-  .note{color:var(--faint);font-size:12.5px;line-height:1.6;margin:12px 0 0}
+  .verdicts button[aria-pressed="true"]{color:var(--text);border-color:rgba(255,255,255,.35);
+    background:var(--active)}
+  .verdicts button[aria-pressed="true"].v-supported{color:#7fd6a8;border-color:rgba(76,183,130,.55);
+    background:rgba(76,183,130,.12)}
+  .verdicts button[aria-pressed="true"].v-refuted{color:#f19494;border-color:rgba(235,87,87,.5);
+    background:rgba(235,87,87,.11)}
+  .verdicts button[aria-pressed="true"].v-mixed{color:#ecd27a;border-color:rgba(226,185,61,.5);
+    background:rgba(226,185,61,.1)}
+  .submit{width:100%;height:38px;margin-top:20px;font-size:13.5px;justify-content:center}
+  .note{color:var(--faint);font-size:12.5px;line-height:1.65;margin:12px 0 0}
   #result{display:none;margin-top:20px;border-top:1px solid var(--border);padding-top:16px}
   #result.show{display:block}
   .hash-line{display:flex;gap:8px;align-items:flex-start}
-  .hash-line code{flex:1;background:#f6f6f3;border:1px solid var(--border);border-radius:6px;
-    padding:9px 11px;font-family:var(--mono);font-size:11.5px;line-height:1.65;word-break:break-all}
-  pre{background:#f6f6f3;border:1px solid var(--border);border-radius:6px;padding:12px;
-    overflow:auto;font-family:var(--mono);font-size:11px;line-height:1.65;color:#444;
+  .hash-line code{flex:1;background:#0c0d0e;border:1px solid var(--border);border-radius:8px;
+    padding:10px 12px;font-family:var(--mono);font-size:11.5px;line-height:1.65;
+    word-break:break-all;color:#aeb6ea}
+  pre{background:#0c0d0e;border:1px solid var(--border);border-radius:8px;padding:12px;
+    overflow:auto;font-family:var(--mono);font-size:11px;line-height:1.65;color:#b9bec9;
     white-space:pre-wrap;word-break:break-word;max-height:260px;margin:0}
 
-  .side-note{margin-top:22px;font-size:13.5px;color:var(--muted);line-height:1.7}
-  .side-note h3{font-size:13px;font-weight:700;color:var(--text);margin:0 0 6px}
-  .side-note ul{margin:0;padding-left:18px}
-  .side-note li{margin:3px 0}
-
-  footer{border-top:1px solid var(--border);padding:20px 0 36px;color:var(--faint);font-size:13px}
-  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer{border-top:1px solid var(--border);padding:18px 26px;color:var(--faint);
+    font-size:12.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   footer a{color:var(--muted)}
+  footer a:hover{color:var(--text)}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap bar">
-    <a class="brand" href="#"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>VeriFeed</a>
-    <nav>
-      <a href="#checks" class="on">Checks</a>
-      <a href="#new">New check</a>
-      <a href="#evidence">Evidence</a>
-      <a href="https://github.com/DrHalo69/verifeed" target="_blank" rel="noreferrer">GitHub</a>
-    </nav>
-    <span class="spacer"></span>
-    <button class="btn" id="wallet" type="button">Connect wallet</button>
-  </div>
-</header>
-
-<main class="wrap">
-  <div class="page-head">
-    <h1>Checks</h1>
-    <p>AI claims checked against the original source. Results are saved onchain, so they can't be edited after the fact.</p>
-    <div class="tabs" role="group" aria-label="Filter checks">
-      <button type="button" class="on">All<span class="n">1</span></button>
-      <button type="button">Supported<span class="n">1</span></button>
-      <button type="button">Refuted<span class="n">0</span></button>
-      <button type="button">Mixed<span class="n">0</span></button>
-      <button type="button">Saved onchain<span class="n">1</span></button>
+<div class="shell">
+  <aside>
+    <div class="workspace">
+      <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+      VeriFeed <span class="chev hide-m">⌄</span>
     </div>
-  </div>
+    <div class="search hide-m">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      Search <kbd>⌘K</kbd>
+    </div>
+    <a class="nav-item on" href="#checks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      Checks <span class="count hide-m">1</span></a>
+    <a class="nav-item" href="#new">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+      New check</a>
+    <a class="nav-item" href="#evidence">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l5 5v13H6z"/><path d="M14 3v6h6"/></svg>
+      Evidence</a>
+    <a class="nav-item" href="https://github.com/DrHalo69/verifeed" target="_blank" rel="noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6 3 12l5 6M16 6l5 6-5 6"/></svg>
+      GitHub</a>
 
-  <div class="layout">
-    <section id="checks">
+    <div class="side-label hide-m">Views</div>
+    <a class="nav-item hide-m" href="#checks"><span class="dot" style="background:var(--green)"></span>Supported<span class="count">1</span></a>
+    <a class="nav-item hide-m" href="#checks"><span class="dot" style="background:var(--red)"></span>Refuted<span class="count">0</span></a>
+    <a class="nav-item hide-m" href="#checks"><span class="dot" style="background:var(--amber)"></span>Mixed<span class="count">0</span></a>
+    <a class="nav-item hide-m" href="#checks"><span class="dot" style="background:var(--accent)"></span>Saved onchain<span class="count">1</span></a>
+
+    <div class="side-foot">
+      <button class="wallet" id="wallet" type="button">
+        <span class="avatar">V</span><span id="wallet-label">Connect wallet</span>
+      </button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <span class="crumb">VeriFeed <span>/</span> <b>Checks</b></span>
+      <span class="spacer"></span>
+      <a class="btn" href="https://stellar.expert/explorer/testnet/tx/19e7089e685a44b933b249293fe27ad2b9d3e5798f8526c6c3d19603a3672d8f" target="_blank" rel="noreferrer">View anchor</a>
+      <a class="btn btn-primary" href="#new">New check</a>
+    </div>
+
+    <div class="content" id="checks">
+      <h1>Checks</h1>
+      <p class="lede">AI claims checked against the original source. Each result is saved
+      onchain, so it can't be edited after the fact.</p>
+
+      <div class="toolbar" role="group" aria-label="Filter checks">
+        <button class="chip on" type="button">All</button>
+        <button class="chip" type="button">Supported</button>
+        <button class="chip" type="button">Refuted</button>
+        <button class="chip" type="button">Mixed</button>
+        <button class="chip" type="button">Saved onchain</button>
+        <span class="right">1 check · updated 24 Dec</span>
+      </div>
+
+      <div class="group-label">Completed <span class="n">1</span></div>
       <div class="list">
         <article class="row">
-          <span class="status ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-          <div>
-            <h2><a href="#evidence">Exa is giving $1.2M to open-source builders</a></h2>
-            <p class="meta">
-              #1 · checked 24 Dec 2026 · source <a href="https://exa.ai/oss" target="_blank" rel="noreferrer">exa.ai/oss</a><br />
-              proof <span class="mono">0x283fa1e5…f6a2</span> · saved on Stellar testnet, ledger 6,418,792
-            </p>
-          </div>
-          <span class="label green">Supported</span>
+          <span class="status done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="id">VF-1</span>
+          <span class="title">Exa is giving $1.2M to open-source builders</span>
+          <span class="spacer"></span>
+          <span class="label"><i style="background:var(--green)"></i>Supported</span>
+          <span class="meta">exa.ai/oss</span>
+          <span class="meta">Dec 24</span>
         </article>
-
         <article class="row">
-          <span class="status info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-          <div>
-            <h2>Next check</h2>
-            <p class="meta">Nothing queued. Add a claim with the form and it will show up here.</p>
-          </div>
-          <span class="label gray">Open</span>
+          <span class="status open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.8"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="id">VF-2</span>
+          <span class="title" style="color:var(--muted)">Next check — add a claim to get started</span>
+          <span class="spacer"></span>
+          <span class="label"><i style="background:var(--faint)"></i>Open</span>
+          <span class="meta">—</span>
         </article>
       </div>
 
-      <section class="evidence" id="evidence">
-        <h2>Evidence for check #1</h2>
-        <p>Exa's own page confirms the numbers: $200k in cash and $1M in credits in total,
-        up to $1,000 cash and $10,000 in credits per project each month. The saved proof hash
-        matches the hash in the onchain transaction, so the record hasn't been changed since
-        it was saved.</p>
-        <table>
-          <tr><th>Claim</th><td>Exa is giving $1.2M to open-source builders: $200k cash and $1M in Exa credits</td></tr>
-          <tr><th>Verdict</th><td style="color:var(--green)">Supported</td></tr>
-          <tr><th>Source</th><td><a href="https://exa.ai/oss" target="_blank" rel="noreferrer">https://exa.ai/oss</a></td></tr>
-          <tr><th>Proof hash</th><td class="mono">0x283fa1e53e5839b508879b87da5d0bb9a2776cabca19f409a3e02d5ad628f6a2</td></tr>
-          <tr><th>Transaction</th><td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/19e7089e685a44b933b249293fe27ad2b9d3e5798f8526c6c3d19603a3672d8f" target="_blank" rel="noreferrer">19e7089e685a44b933b249293fe27ad2b9d3e5798f8526c6c3d19603a3672d8f</a></td></tr>
-          <tr><th>Network</th><td>Stellar testnet (ledger 6,418,792)</td></tr>
-          <tr><th>Checked</th><td>24 December 2026</td></tr>
-        </table>
-      </section>
-    </section>
+      <div class="grid">
+        <section class="card card-pad" id="evidence">
+          <h2>VF-1 · Exa is giving $1.2M to open-source builders</h2>
+          <p class="sub">The claim checks out. Exa's own page at
+          <a href="https://exa.ai/oss" target="_blank" rel="noreferrer">exa.ai/oss</a> confirms
+          $200k in cash and $1M in credits in total — up to $1,000 cash and $10,000 in credits
+          per project, per month.</p>
+          <p class="sub">The proof hash below matches the hash stored in the onchain
+          transaction, so this record hasn't been changed since it was saved. Anyone can
+          recompute the hash from the data in the
+          <a href="https://github.com/DrHalo69/verifeed" target="_blank" rel="noreferrer">repository</a>
+          and compare.</p>
 
-    <aside>
-      <section class="box" id="new">
-        <h2>New check</h2>
-        <p class="sub">Write the claim as it was made, say what the source shows, and add
-        your sources. You get a proof hash you can save onchain.</p>
+          <section id="new" style="margin-top:28px;border-top:1px solid var(--border);padding-top:24px">
+            <h2>New check</h2>
+            <p class="sub">Write the claim as it was made, say what the source shows, and add
+            your sources. You get a proof hash you can save onchain.</p>
 
-        <label for="claim">Claim</label>
-        <textarea id="claim" rows="2">Exa is giving $1.2M to open-source builders</textarea>
+            <label for="claim">Claim</label>
+            <textarea id="claim" rows="2">Exa is giving $1.2M to open-source builders</textarea>
 
-        <label>What does the source say?</label>
-        <div class="verdicts" id="verdict" role="group" aria-label="Verdict">
-          <button type="button" class="v-supported" data-value="supported" aria-pressed="true">Supported</button>
-          <button type="button" class="v-refuted" data-value="refuted" aria-pressed="false">Refuted</button>
-          <button type="button" class="v-mixed" data-value="mixed" aria-pressed="false">Mixed</button>
-          <button type="button" class="v-unverified" data-value="unverified" aria-pressed="false">Not sure</button>
-        </div>
+            <label>What does the source say?</label>
+            <div class="verdicts" id="verdict" role="group" aria-label="Verdict">
+              <button type="button" class="v-supported" data-value="supported" aria-pressed="true">Supported</button>
+              <button type="button" class="v-refuted" data-value="refuted" aria-pressed="false">Refuted</button>
+              <button type="button" class="v-mixed" data-value="mixed" aria-pressed="false">Mixed</button>
+              <button type="button" class="v-unverified" data-value="unverified" aria-pressed="false">Not sure</button>
+            </div>
 
-        <label for="sources">Sources (one link per line)</label>
-        <textarea id="sources" rows="2">https://exa.ai/oss</textarea>
+            <label for="sources">Sources (one link per line)</label>
+            <textarea id="sources" rows="2">https://exa.ai/oss</textarea>
 
-        <button class="btn btn-dark submit" id="build-btn" type="button">Create proof</button>
-        <p class="note">The hash covers the claim, verdict, sources, and date. Change any
-        of them later and the hash won't match anymore.</p>
+            <button class="btn btn-primary submit" id="build-btn" type="button">Create proof</button>
+            <p class="note">The hash covers the claim, verdict, sources, and date. Change any
+            of them later and the hash won't match anymore.</p>
 
-        <div id="result">
-          <label style="margin-top:0">Proof hash</label>
-          <div class="hash-line">
-            <code id="hash"></code>
-            <button class="btn" id="copy" type="button">Copy</button>
-          </div>
-          <label>Data</label>
-          <pre id="bundle"></pre>
-        </div>
-      </section>
+            <div id="result">
+              <label style="margin-top:0">Proof hash</label>
+              <div class="hash-line">
+                <code id="hash"></code>
+                <button class="btn" id="copy" type="button">Copy</button>
+              </div>
+              <label>Data</label>
+              <pre id="bundle"></pre>
+            </div>
+          </section>
+        </section>
 
-      <div class="side-note">
-        <h3>How it works</h3>
-        <ul>
-          <li>Search for the original source with Exa, not a repost of it.</li>
-          <li>Save the claim, sources, and verdict together.</li>
-          <li>Put the hash onchain. Anyone can re-check it later.</li>
-        </ul>
-        <p style="margin:14px 0 0">Registry contract is written for Base. The first proof
-        above is on Stellar testnet while that's being deployed.</p>
+        <aside class="card props" aria-label="Properties">
+          <h3>Properties</h3>
+          <dl style="margin:0">
+            <div class="prop"><dt>Status</dt><dd><span class="label"><i style="background:var(--green)"></i>Supported</span></dd></div>
+            <div class="prop"><dt>Source</dt><dd><a href="https://exa.ai/oss" target="_blank" rel="noreferrer">exa.ai/oss</a></dd></div>
+            <div class="prop"><dt>Proof hash</dt><dd class="mono">0x283fa1e5…f6a2</dd></div>
+            <div class="prop"><dt>Transaction</dt><dd class="mono"><a href="https://stellar.expert/explorer/testnet/tx/19e7089e685a44b933b249293fe27ad2b9d3e5798f8526c6c3d19603a3672d8f" target="_blank" rel="noreferrer">19e7089e…672d8f</a></dd></div>
+            <div class="prop"><dt>Network</dt><dd>Stellar testnet</dd></div>
+            <div class="prop"><dt>Ledger</dt><dd>6,418,792</dd></div>
+            <div class="prop"><dt>Checked</dt><dd>24 Dec 2026</dd></div>
+            <div class="prop"><dt>Registry</dt><dd>Base (deploying)</dd></div>
+            <div class="prop"><dt>Search</dt><dd>Exa</dd></div>
+            <div class="prop"><dt>License</dt><dd>MIT</dd></div>
+          </dl>
+        </aside>
       </div>
-    </aside>
-  </div>
-</main>
+    </div>
 
-<footer>
-  <div class="wrap foot">
-    <span>VeriFeed · MIT license · 1 check saved so far</span>
-    <span>
-      <a href="https://github.com/DrHalo69/verifeed" target="_blank" rel="noreferrer">GitHub</a>
-      &nbsp;·&nbsp;
-      <a href="https://exa.ai/oss" target="_blank" rel="noreferrer">Exa for Open Source</a>
-    </span>
-  </div>
-</footer>
+    <footer>
+      <span>VeriFeed · MIT license · 1 check saved so far</span>
+      <span>
+        <a href="https://github.com/DrHalo69/verifeed" target="_blank" rel="noreferrer">GitHub</a>
+        &nbsp;·&nbsp;
+        <a href="https://exa.ai/oss" target="_blank" rel="noreferrer">Exa for Open Source</a>
+      </span>
+    </footer>
+  </main>
+</div>
 
 <script>
   let verdict = "supported";
@@ -266,9 +338,9 @@
         b.setAttribute("aria-pressed", String(b === button)));
     });
   });
-  document.querySelectorAll(".tabs button").forEach((tab) => {
-    tab.addEventListener("click", () => {
-      document.querySelectorAll(".tabs button").forEach((t) => t.classList.toggle("on", t === tab));
+  document.querySelectorAll(".chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", c === chip));
     });
   });
 
@@ -305,12 +377,13 @@
     setTimeout(() => { event.target.textContent = "Copy"; }, 1600);
   });
 
-  document.getElementById("wallet").addEventListener("click", async (event) => {
-    if (!window.ethereum) { event.target.textContent = "No wallet found"; return; }
+  document.getElementById("wallet").addEventListener("click", async () => {
+    const label = document.getElementById("wallet-label");
+    if (!window.ethereum) { label.textContent = "No wallet found"; return; }
     try {
       const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
-      event.target.textContent = accounts[0].slice(0, 6) + "…" + accounts[0].slice(-4);
-    } catch { event.target.textContent = "Connect wallet"; }
+      label.textContent = accounts[0].slice(0, 6) + "…" + accounts[0].slice(-4);
+    } catch { label.textContent = "Connect wallet"; }
   });
 </script>
 </body>
